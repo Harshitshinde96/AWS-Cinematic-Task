@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Exclusive Hub | Harshit Shinde</title>
+    <style>
+      /* Ultra-Minimalist Variables */
+      :root {
+        --bg-dark: #000000;
+        --surface: #141414;
+        --accent: #ff5500; /* Used only for tiny details and hovers */
+        --text-main: #ffffff;
+        --text-muted: #808080;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        padding: 0;
+        background-color: var(--bg-dark);
+        color: var(--text-main);
+        font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+      }
+
+      /* --- Sleek Header --- */
+      .top-nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 25px 50px;
+        background: transparent;
+        position: absolute;
+        width: 100%;
+        z-index: 100;
+      }
+
+      .nav-brand {
+        font-size: 1.4rem;
+        font-weight: 800;
+        letter-spacing: 2px;
+        color: #fff;
+      }
+      .nav-brand span.dot {
+        color: var(--accent);
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 35px;
+      }
+      .nav-links a {
+        color: var(--text-main);
+        text-decoration: none;
+        font-size: 0.85rem;
+        font-weight: 500;
+        letter-spacing: 1px;
+        transition: color 0.3s ease;
+        opacity: 0.7;
+      }
+      .nav-links a:hover,
+      .nav-links a.active {
+        opacity: 1;
+        color: #fff;
+      }
+
+      .nav-cta button {
+        background-color: #ffffff;
+        color: #000000;
+        border: 1px solid #ffffff;
+        padding: 8px 20px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        border-radius: 2px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+      .nav-cta button:hover {
+        background-color: transparent;
+        color: #ffffff;
+      }
+
+      /* --- Minimal Hero Section --- */
+      .hero {
+        padding: 180px 50px 80px;
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+      .hero h1 {
+        margin: 0;
+        font-size: 4rem;
+        font-weight: 700;
+        line-height: 1.1;
+        letter-spacing: -1px;
+        max-width: 800px;
+      }
+      .hero .subtitle {
+        color: var(--text-muted);
+        font-size: 1.2rem;
+        line-height: 1.5;
+        margin-top: 20px;
+        max-width: 600px;
+        font-weight: 400;
+      }
+
+      /* --- Clean Media Grids --- */
+      .container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 0 50px 80px;
+      }
+      .section-title {
+        font-size: 1rem;
+        font-weight: 600;
+        letter-spacing: 1px;
+        margin-bottom: 20px;
+        color: #fff;
+        padding-top: 20px;
+      }
+
+      .media-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+        gap: 15px;
+      }
+      .media-card {
+        background-color: var(--surface);
+        border-radius: 4px;
+        overflow: hidden;
+        cursor: pointer;
+        transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        position: relative;
+      }
+      .media-card:hover {
+        transform: scale(1.05);
+        z-index: 10;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.9);
+      }
+      .poster-container {
+        width: 100%;
+        height: 150px;
+        overflow: hidden;
+        position: relative;
+        background: #111;
+      }
+      .poster-container img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition:
+          transform 0.6s ease,
+          opacity 0.3s ease;
+        opacity: 0.85;
+      }
+      .media-card:hover .poster-container img {
+        transform: scale(1.03);
+        opacity: 1;
+      }
+
+      /* Glassmorphism Badges */
+      .media-badge {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        background: rgba(0, 0, 0, 0.6);
+        backdrop-filter: blur(4px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        color: #fff;
+        font-size: 0.65rem;
+        font-weight: 600;
+        padding: 4px 10px;
+        border-radius: 2px;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        z-index: 2;
+        transition: border-color 0.3s ease;
+      }
+      .media-card:hover .media-badge {
+        border-color: rgba(255, 85, 0, 0.5); /* Subtle orange glow on hover */
+      }
+
+      .media-info {
+        padding: 12px 15px;
+        background: var(--surface);
+      }
+      .media-title {
+        font-weight: 500;
+        font-size: 0.95rem;
+        margin: 0;
+        color: #e5e5e5;
+      }
+
+      /* --- Cinematic Theater Modal --- */
+      #theater-modal {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background: rgba(0, 0, 0, 0.98);
+        z-index: 9999;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+      }
+      .video-wrapper {
+        width: 90%;
+        max-width: 1200px;
+        position: relative;
+        background: #000;
+        box-shadow: 0 0 50px rgba(0, 0, 0, 1);
+      }
+      video {
+        width: 100%;
+        display: block;
+        outline: none;
+      }
+      .close-btn {
+        position: absolute;
+        top: -40px;
+        right: 0;
+        color: var(--text-muted);
+        font-size: 0.8rem;
+        font-weight: 500;
+        letter-spacing: 2px;
+        cursor: pointer;
+        transition: color 0.2s;
+      }
+      .close-btn:hover {
+        color: #fff;
+      }
+
+      /* --- Minimal Footer --- */
+      footer {
+        background-color: var(--bg-dark);
+        padding: 60px 50px;
+        border-top: 1px solid #141414;
+      }
+      .disclaimer-box {
+        max-width: 800px;
+        margin: 0 auto;
+        text-align: center;
+      }
+      .disclaimer-box p {
+        color: #555;
+        font-size: 0.75rem;
+        line-height: 1.6;
+        margin: 0;
+      }
+
+      @media (max-width: 768px) {
+        .hero {
+          padding: 120px 20px 40px;
+        }
+        .hero h1 {
+          font-size: 2.5rem;
+        }
+        .nav-links {
+          display: none;
+        }
+        .top-nav {
+          padding: 20px;
+        }
+        .container {
+          padding: 0 20px 40px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Transparent Header Navigation -->
+    <nav class="top-nav">
+      <div class="nav-brand">HARSHIT<span class="dot">.</span></div>
+      <div class="nav-links">
+        <a href="#" class="active">Home</a>
+        <a href="#movies-grid">Cinema</a>
+        <a href="#games-grid">Gaming</a>
+      </div>
+      <div class="nav-cta">
+        <button>Request Access</button>
+      </div>
+    </nav>
+
+    <!-- Clean Hero Section -->
+    <header class="hero">
+      <h1>The Secret Vault.</h1>
+      <p class="subtitle">
+        Experience the most anticipated next-gen games and blockbuster movies
+        before anyone else. Sit back, relax, and enjoy your private, world-first
+        screening.
+      </p>
+    </header>
+
+    <!-- Media Grids -->
+    <div class="container">
+      <h2 class="section-title">Upcoming Cinema</h2>
+      <div class="media-grid" id="movies-grid"></div>
+
+      <h2 class="section-title">Next-Gen Gaming</h2>
+      <div class="media-grid" id="games-grid"></div>
+    </div>
+
+    <!-- Minimal Footer -->
+    <footer>
+      <div class="disclaimer-box">
+        <p>
+          This website is an educational learning project built strictly for fun
+          and to showcase Cloud Engineering skills (AWS S3, EC2, and Decoupled
+          Architectures). I do not own the rights to any of the media, games, or
+          movies displayed on this platform. All trailers, posters, and
+          intellectual property belong exclusively to their respective copyright
+          holders. No commercial use, distribution, or monetization is intended.
+        </p>
+      </div>
+    </footer>
+
+    <!-- Cinematic Modal -->
+    <div id="theater-modal">
+      <div class="video-wrapper">
+        <div class="close-btn" onclick="closeTheater()">
+          &#10005; Close Player
+        </div>
+        <video id="movie-player" controls preload="auto"></video>
+      </div>
+    </div>
+
+    <!-- Application Logic -->
+    <script>
+      // BUCKET URL CONFIGURED TO YOUR NEW HUB
+      const BUCKET_URL =
+        "https://harshit-exclusive-hub-2026.s3.ap-south-1.amazonaws.com";
+
+      // Dynamic Data Arrays
+      const movies = [
+        { id: 1, title: "Spider-Man: Brand New Day" },
+        { id: 2, title: "The Odyssey" },
+        { id: 3, title: "Avengers: DOOMSDAY" },
+        { id: 4, title: "Ramayana" },
+        { id: 5, title: "Supergirl" },
+      ];
+
+      const games = [
+        { id: 1, title: "Grand Theft Auto VI" },
+        { id: 2, title: "Marvel's Wolverine" },
+        { id: 3, title: "God of War: Laufey" },
+      ];
+
+      const moviesGrid = document.getElementById("movies-grid");
+      const gamesGrid = document.getElementById("games-grid");
+      const modal = document.getElementById("theater-modal");
+      const player = document.getElementById("movie-player");
+
+      // Function to generate minimal cards
+      function createCard(item, type) {
+        const card = document.createElement("div");
+        card.className = "media-card";
+
+        const imagePath =
+          type === "movie" ? `movie${item.id}.jpg` : `game${item.id}.jpg`;
+        const videoPath =
+          type === "movie"
+            ? `trailer${item.id}.mp4`
+            : `game-trailer${item.id}.mp4`;
+
+        card.onclick = () => openTheater(`${BUCKET_URL}/${videoPath}`);
+
+        card.innerHTML = `
+                <div class="poster-container">
+                    <span class="media-badge">${type === "movie" ? "Exclusive" : "Pre-Release"}</span>
+                    <img src="${BUCKET_URL}/${imagePath}" alt="${item.title}">
+                </div>
+                <div class="media-info">
+                    <p class="media-title">${item.title}</p>
+                </div>
+            `;
+        return card;
+      }
+
+      // Inject Data into DOM
+      movies.forEach((movie) =>
+        moviesGrid.appendChild(createCard(movie, "movie")),
+      );
+      games.forEach((game) => gamesGrid.appendChild(createCard(game, "game")));
+
+      // Cinematic UI Controls
+      function openTheater(videoUrl) {
+        player.src = videoUrl;
+        modal.style.display = "flex";
+        player
+          .play()
+          .catch((e) => console.log("Auto-play prevented by browser"));
+      }
+
+      function closeTheater() {
+        modal.style.display = "none";
+        player.pause();
+        player.src = "";
+      }
+
+      // Close modal when clicking outside the video
+      modal.addEventListener("click", function (e) {
+        if (e.target === modal) closeTheater();
+      });
+    </script>
+  </body>
+</html>
